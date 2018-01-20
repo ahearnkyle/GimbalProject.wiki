@@ -1,0 +1,3 @@
+After some brief searching it appears that the best driver support is xpad. Here is the github for the project: https://github.com/paroj/xpad. I havent installed or tested this out yet so I dont know if its going to work. I have bluetooth on my laptop, but I also bought the wireless adapter for windows so well see if that will work on linux. 
+
+In python we are hoping to use the inputs module. The install has already been taking care of with pipenv https://github.com/ahearnkyle/GimbleProject/wiki/managing-dependencies. Here is the doc page for the project https://pypi.python.org/pypi/inputs
