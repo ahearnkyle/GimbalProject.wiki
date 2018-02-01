@@ -8,7 +8,7 @@ I read and manually did what the install.bat file did
 6. Copy "dist/quickset.png" into "$GCDIR"
 7. Copy "GimbalControllerTesting/quickset.ico" into "$GCDIR"
 8. Run "jre-6u17-windows-i586-s.exe" to install a 32-bit version of java so it can run the software right.
-9. add the path: "GimbalControllerInstall\joystick\lib\" (the folder that contains the jjstick.dll) to your environment 
+9. add the path: "GimbalControllerInstall\joystick\lib\\" (the folder that contains the jjstick.dll) to your environment 
    variables.
 10. Copy "gconfig.gbin" into "$GCDIR"
 11. Copy "jconfig.jbin" into "$GCDIR"
