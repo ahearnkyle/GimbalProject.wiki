@@ -1,0 +1,1 @@
+Refer to the Integrated Controller Protocol Manual for more in depth information: 
