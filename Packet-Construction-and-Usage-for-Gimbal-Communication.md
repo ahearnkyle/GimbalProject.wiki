@@ -1,1 +1,1 @@
-Refer to the Integrated Controller Protocol Manual for more in depth information: 
+Refer to the [Integrated Controller Protocol Manual](https://github.com/ahearnkyle/GimbalProject) for more in depth information. 
