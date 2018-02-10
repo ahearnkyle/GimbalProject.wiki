@@ -16,22 +16,28 @@ There are various methods in the class that correspond to a particular command. 
 |EXT|0x03|1|End of packet|
 
 To send this packet to the gimbal it should be made into a list of data. The easiest way to do this is to make a list    
-`packetArray = []`   
+```Python
+packetArray = []
+```   
   
 Then call append to add everything     
-`packetArray.append(STX)`     
-`packetArray.append(command)`     
-`packetArray.append(self.calculateLRC(packetArray[1:2]))`     
-`'''`    
-`gets the second item in list. Must use a slice so that it returns a list itself since `     
-`calculateLRC expects a list`    
-`'''`    
-`packetArray.append(ETX)`    
+```Python
+packetArray.append(STX)
+packetArray.append(command)
+packetArray.append(self.calculateLRC(packetArray[1:2])) 
+'''
+gets the second item in list. Must use a slice so that it returns a list itself since 
+calculateLRC expexts a list
+'''
+packetArray.append(ETX)
+```  
 
 This is special in the way that the only thing the LRC is calculated with is the command byte hence the slice.
 
 When ready to send this all you have to do is call    
-`self.send(packetArray)`
+```Python
+self.send(packetArray)
+```
 
 Then the PTR will send a packet back.    
 This we will need to look into more for the bitsets
