@@ -4,4 +4,34 @@ The purpose of the GimbalConnection.java is mainly 3 things: Establishing a conn
 
 There are various methods in the class that correspond to a particular command. In the method, there is usually a hex value that corresponds to one of the valid commands to the Gimbal and some form of data that is relevant to the command.
 
+# Example
+## Remote to PTR "Move To Preset Command"
+### Packet that Remote Sends
+|Data|Format|Bytes|Comment|
+|----|------|-----|-------|
+|STX|0x02|1|Start of packet|
+|Command|0x32|1|This is the command number|
+|Preset|0xYY|1|Preset number to move to 0-31|
+|LRC|0xYY|1|LRC checksum in this case same as preset number|
+|EXT|0x03|1|End of packet|
 
+To send this packet to the gimbal it should be made into a list of data. The easiest way to do this is to make a list    
+`packetArray = []`   
+  
+Then call append to add everything     
+`packetArray.append(STX)`     
+`packetArray.append(command)`     
+`packetArray.append(self.calculateLRC(packetArray[1:2]))`     
+`'''`    
+`gets the second item in list. Must use a slice so that it returns a list itself since `     
+`calculateLRC expects a list`    
+`'''`    
+`packetArray.append(ETX)`    
+
+This is special in the way that the only thing the LRC is calculated with is the command byte hence the slice.
+
+When ready to send this all you have to do is call    
+`self.send(packetArray)`
+
+Then the PTR will send a packet back.    
+This we will need to look into more for the bitsets
