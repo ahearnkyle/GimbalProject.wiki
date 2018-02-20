@@ -41,3 +41,8 @@ self.send(packetArray)
 
 Then the PTR will send a packet back.    
 This we will need to look into more for the bitsets
+
+Commands of interest that should be looked into are:
+0x31 - Get Status/Jog
+0x40 -
+0x80 - 
